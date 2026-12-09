@@ -9,14 +9,14 @@ from collections import OrderedDict
 import csv, time
 import json
 import secrets
-#from visual_task_simple import Trigger  # Arduino trigger enabled
+from visual_task_simple import Trigger  # Arduino trigger enabled
 
 # BIDS session label
 session_label = "ses-001"
 
 # Arduino trigger device
 trigger = None
-#trigger = Trigger(source="arduino", port="COM6")
+trigger = Trigger(source="arduino", port="/dev/cu.usbmodem1401")
 
 # Prefer stable movie backends (harmless if missing)
 prefs.general['moviesLib'] = ['ffpyplayer', 'moviepy', 'avbin']

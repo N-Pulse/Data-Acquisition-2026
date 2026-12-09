@@ -1,0 +1,11 @@
+phase,lsl_t_start,lsl_t_end,duration_s,lsl_marker,arduino_trigger,subject_id,block,rep,arm,base_code,move_code,movement_key,file,psychopy_version,eeg_fs,emg_fs
+cue,10806112.029842583,10806115.30004004,3.27019745670259,11317,1,sub-017,1,0,Left,3,17,3_down_grasping_pinching_pen_allfingers_3sec,3_down_grasping_pinching_pen_allfingers_3sec.mp4,2026.2.5,1024.0,1024.0
+prep,10806116.812862875,10806119.862615583,3.0497527085244656,31317,3,sub-017,1,1,Left,3,17,3_down_grasping_pinching_pen_allfingers_3sec,3_down_grasping_pinching_pen_allfingers_3sec.mp4,2026.2.5,1024.0,1024.0
+move,10806119.879101416,10806124.488333832,4.6092324163764715,51317,5,sub-017,1,1,Left,3,17,3_down_grasping_pinching_pen_allfingers_3sec,3_down_grasping_pinching_pen_allfingers_3sec.mp4,2026.2.5,1024.0,1024.0
+return,10806124.488569833,10806126.512238791,2.023668957874179,71317,7,sub-017,1,1,Left,3,17,3_down_grasping_pinching_pen_allfingers_3sec,3_down_grasping_pinching_pen_allfingers_3sec.mp4,2026.2.5,1024.0,1024.0
+prep,10806130.045579791,10806133.095051,3.0494712088257074,31317,3,sub-017,1,2,Left,3,17,3_down_grasping_pinching_pen_allfingers_3sec,3_down_grasping_pinching_pen_allfingers_3sec.mp4,2026.2.5,1024.0,1024.0
+move,10806133.11168554,10806137.840625333,4.728939792141318,51317,5,sub-017,1,2,Left,3,17,3_down_grasping_pinching_pen_allfingers_3sec,3_down_grasping_pinching_pen_allfingers_3sec.mp4,2026.2.5,1024.0,1024.0
+return,10806137.840695541,10806139.86127679,2.0205812491476536,71317,7,sub-017,1,2,Left,3,17,3_down_grasping_pinching_pen_allfingers_3sec,3_down_grasping_pinching_pen_allfingers_3sec.mp4,2026.2.5,1024.0,1024.0
+prep,10806143.394386375,10806146.444085708,3.049699332565069,31317,3,sub-017,1,3,Left,3,17,3_down_grasping_pinching_pen_allfingers_3sec,3_down_grasping_pinching_pen_allfingers_3sec.mp4,2026.2.5,1024.0,1024.0
+move,10806146.460742459,10806151.200489417,4.739746958017349,51317,5,sub-017,1,3,Left,3,17,3_down_grasping_pinching_pen_allfingers_3sec,3_down_grasping_pinching_pen_allfingers_3sec.mp4,2026.2.5,1024.0,1024.0
+return,10806151.200554624,10806153.22700225,2.0264476258307695,71317,7,sub-017,1,3,Left,3,17,3_down_grasping_pinching_pen_allfingers_3sec,3_down_grasping_pinching_pen_allfingers_3sec.mp4,2026.2.5,1024.0,1024.0

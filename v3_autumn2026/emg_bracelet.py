@@ -1,8 +1,8 @@
-# EMG-only (Kraken bracelet) protocol - adapted from eeg_emg_v3.py
+# EMG-only (NPulse bracelet) protocol - adapted from eeg_emg_v3.py
 # Same task, movements, baselines and LSL marker scheme as v3; no EEG, no Arduino.
 
 # -*- coding: utf-8 -*-
-from psychopy import core, visual, event, gui, prefs, sound
+from psychopy import core, visual, event, gui, prefs
 import psychopy  # for psychopy.__version__
 from pylsl import StreamInfo, StreamOutlet, local_clock
 import os, random, re, gc
@@ -17,18 +17,9 @@ SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 
 # Directory with video instructions (same as v3)
 MEDIA_DIR = os.path.join(SCRIPT_DIR, "..", "stimuli", "videos_reencoded")
-#MEDIA_DIR = r"C:\Users\eeguser\Documents\NPulseBCI\github\DSI\data\kraken_recording\data\videos_measures_720p"
-
-# Audio cue played when the eyes-closed resting state ends.
-# SOUND = False -> the wav is never loaded and nothing is played
-# (use this if the videos play too fast).
-SOUND = False
-AUDIO_DIR = os.path.join(SCRIPT_DIR, "..", "stimuli", "audio")
-EYES_OPEN_SOUND = os.path.join(AUDIO_DIR, "eyes_open.wav")
 
 # Output location: <BIDS_ROOT>/<sub>/<ses>/<DEVICE_FOLDER>/
 BIDS_ROOT = os.path.join(os.getcwd(), "Data", "raw")
-#BIDS_ROOT = os.path.join(os.getcwd(), "autumn_2026", "data", "raw")   # old kraken location
 DEVICE_FOLDER = "emg_kraken"
 
 # ----------------------------- Codes -----------------------------
@@ -81,86 +72,10 @@ def push_event_codes(outlet, arm: str, phase: str, base_code: int, move_code: in
     return lsl_marker
 
 
-# ----------------------------- Resting-state ------
-REST_CODES = {"eyes_open": 9701, "eyes_closed": 9702, "eyes_open_cue": 9703}
-
-
-# ----------------- Functions to Run Task -----------------------------
-def _timed_screen(win, draw_callables, seconds):
-    clk = core.Clock()
-    while clk.getTime() < float(seconds):
-        if 'escape' in event.getKeys(['escape']):
-            core.quit()
-        for d in draw_callables:
-            d.draw()
-        win.flip()
-
-
-def _rest_row(phase, t_start, t_end, lsl_marker, subject_id, psycho_ver, eeg_fs, emg_fs):
-    return {
-        "phase": phase,
-        "lsl_t_start": t_start,
-        "lsl_t_end": t_end,
-        "duration_s": t_end - t_start,
-        "lsl_marker": lsl_marker,
-        "arduino_trigger": None,
-        "subject_id": subject_id,
-        "block": 0,
-        "rep": 1,
-        "arm": None,
-        "base_code": None,
-        "move_code": None,
-        "movement_key": None,
-        "file": None,
-        "psychopy_version": psycho_ver,
-        "eeg_fs": eeg_fs,
-        "emg_fs": emg_fs,
-    }
-
-
-def record_resting_state(win, outlet, event_log, label_stim, fix_stim, psycho_ver,
-                         subject_id, eeg_fs, emg_fs,
-                         eyes_open_sound=None,
-                         do_open=True, open_sec=60.0,
-                         do_closed=True, closed_sec=60.0):
-    """
-    Optional resting-state at the very beginning:
-      - eyes open (fixation)
-      - eyes closed
-    Each segment runs only if enabled and duration > 0.
-    """
-    # --- Eyes OPEN ---
-    if do_open and open_sec > 0:
-        label_stim.text = "Resting — eyes OPEN (fixate)"
-        t_start = local_clock()
-        lsl_marker = REST_CODES["eyes_open"]
-        outlet.push_sample([lsl_marker])
-
-        _timed_screen(win, [fix_stim, label_stim], float(open_sec))
-        t_end = local_clock()
-        event_log.append(_rest_row("rest_open", t_start, t_end, lsl_marker,
-                                   subject_id, psycho_ver, eeg_fs, emg_fs))
-
-    # --- Eyes CLOSED ---
-    if do_closed and closed_sec > 0:
-        closed_label = visual.TextStim(win, text="Resting — eyes CLOSED", color="white",
-                                       height=0.035, pos=(0, -0.45))
-        t_start = local_clock()
-        lsl_marker = REST_CODES["eyes_closed"]
-        outlet.push_sample([lsl_marker])
-
-        _timed_screen(win, [closed_label], float(closed_sec))
-        if eyes_open_sound is not None:
-            eyes_open_sound.play()
-        t_end = local_clock()
-        event_log.append(_rest_row("rest_closed", t_start, t_end, lsl_marker,
-                                   subject_id, psycho_ver, eeg_fs, emg_fs))
-
-
 # ----------------------------- GUI  -----------------------------
 def setup_gui():
     # -1) Subject & acquisition params
-    dS = gui.Dlg(title="Participant / Acquisition (EMG Kraken)")
+    dS = gui.Dlg(title="Participant / Acquisition (EMG NPulse)")
     dS.addField("Subject ID (e.g. sub-001)", "sub-001")
     dS.addField("EMG sampling rate (Hz)", 500)
     dS.addField("Session label (e.g. ses-001)", "ses-001")
@@ -172,15 +87,8 @@ def setup_gui():
     session_label = str(okS[2]).strip()
     eeg_fs = None  # no EEG in this setup
 
-    # 0) Resting-state options + Baseline
+    # 0) Baseline
     d0 = gui.Dlg(title="Experiment Setup — Start Options")
-    d0.addText("Resting-state (optional) — runs at the very beginning if enabled:")
-    d0.addField("Include eyes OPEN (fixate)?", choices=["Yes", "No"], initial="Yes")
-    d0.addField("Eyes OPEN duration (s)", 60.0)
-    d0.addField("Include eyes CLOSED?", choices=["Yes", "No"], initial="Yes")
-    d0.addField("Eyes CLOSED duration (s)", 60.0)
-
-    d0.addText("")  # spacer
     d0.addText("Choose the baseline orientation:")
     d0.addField("Baseline position",
                 choices=[BASELINE_NAMES[i] for i in range(1, 7)],
@@ -189,12 +97,7 @@ def setup_gui():
     if not d0.OK:
         core.quit()
 
-    rest_open = (ok0[0] == "Yes")
-    rest_open_s = float(ok0[1])
-    rest_closed = (ok0[2] == "Yes")
-    rest_closed_s = float(ok0[3])
-
-    base_choice = ok0[4]
+    base_choice = ok0[0]
     rev_map = {v: k for k, v in BASELINE_NAMES.items()}
     chosen_baseline = rev_map[base_choice]  # 1-6
 
@@ -211,15 +114,13 @@ def setup_gui():
     n = len(avail)
     mid = n // 2 if n > 1 else n
 
-    DEFAULT_YES_BUDGET = 6  # only the first 6 movements are pre-checked (as in emg_kraken)
-
-    def movement_page(page_items, title, offset):
+    def movement_page(page_items, title):
         fields = OrderedDict()
         label_to_key = {}
-        for i, (k, v) in enumerate(page_items):
+        for k, v in page_items:
             label = strip_baseline_suffix(v["label"])
             label_to_key[label] = k
-            fields[label] = (offset + i) < DEFAULT_YES_BUDGET
+            fields[label] = True  # all movements ticked by default
         dlg = gui.DlgFromDict(dictionary=fields, title=title, order=list(fields.keys()))
         if not dlg.OK:
             core.quit()
@@ -228,11 +129,11 @@ def setup_gui():
     selections = {}
     if mid > 0:
         selections.update(
-            movement_page(avail[:mid], f"Movements (page 1/2) — {BASELINE_NAMES[chosen_baseline]}", 0)
+            movement_page(avail[:mid], f"Movements (page 1/2) — {BASELINE_NAMES[chosen_baseline]}")
         )
     if mid < n:
         selections.update(
-            movement_page(avail[mid:], f"Movements (page 2/2) — {BASELINE_NAMES[chosen_baseline]}", mid)
+            movement_page(avail[mid:], f"Movements (page 2/2) — {BASELINE_NAMES[chosen_baseline]}")
         )
 
     if not any(selections.values()):
@@ -263,7 +164,6 @@ def setup_gui():
     d2.addText("Timing (seconds)")
     d2.addField("Cue dur", 3.0)
     d2.addField("Prep countdown", 3.0)
-    d2.addField("Perform dur", 3.0)
     d2.addField("Return dur", 2.0)
     d2.addField("ITI", 2.0)
     d2.addField("Fix before cue", 1.0)
@@ -282,12 +182,11 @@ def setup_gui():
     i = 0
     cue = float(ok2[i])
     prep = float(ok2[i + 1])
-    perf = float(ok2[i + 2])
-    ret = float(ok2[i + 3])
-    iti = float(ok2[i + 4])
-    fix = float(ok2[i + 5])
-    cdown = float(ok2[i + 6])
-    i += 7
+    ret = float(ok2[i + 2])
+    iti = float(ok2[i + 3])
+    fix = float(ok2[i + 4])
+    cdown = float(ok2[i + 5])
+    i += 6
     reps = int(ok2[i])
     i += 1
     order = ok2[i]
@@ -302,11 +201,9 @@ def setup_gui():
         subject_id=subj_id, eeg_fs=eeg_fs, emg_fs=emg_fs, session_label=session_label,
         baseline_code=chosen_baseline,
         incl=selections, arms=arms,
-        cue=cue, prep=prep, perf=perf, ret=ret, iti=iti, fix=fix, cdown=cdown,
+        cue=cue, prep=prep, ret=ret, iti=iti, fix=fix, cdown=cdown,
         reps=reps, order=order, ibfix=ibfix,
         test=test, fs=fs,
-        rest_open=rest_open, rest_open_sec=rest_open_s,
-        rest_closed=rest_closed, rest_closed_sec=rest_closed_s,
     )
 
 
@@ -534,7 +431,7 @@ def main():
                       channel_format='int32', source_id='stimulus_stream_001')
     exp = info.desc().append_child("experiment")
     exp.append_child_value("task", "Upper-limb both arms")
-    exp.append_child_value("version", "EMG-only Kraken (adapted from v3), LSL-only")
+    exp.append_child_value("version", "EMG-only NPulse (adapted from v3), LSL-only")
     outlet = StreamOutlet(info)
 
     # Config
@@ -542,14 +439,6 @@ def main():
 
     # Single window for the whole run; skip frame-rate measurement
     win = visual.Window(fullscr=cfg["fs"], units='height', color="black", checkTiming=False)
-
-    # Audio cue played when eyes-closed resting state ends
-    eyes_open_sound = None
-    if SOUND:
-        try:
-            eyes_open_sound = sound.Sound(EYES_OPEN_SOUND)
-        except Exception as e:
-            print(f"[AUDIO] could not load eyes-open cue ({e}); continuing without it")
 
     # UI stims
     fix = visual.TextStim(win, text="+", color="white", height=0.05)
@@ -597,18 +486,6 @@ def main():
     # Pre-run global countdown
     if cfg["cdown"] > 0:
         show_countdown(win, cfg["cdown"], countdown)
-
-    # Optional resting-state at experiment start
-    if cfg["rest_open"] or cfg["rest_closed"]:
-        record_resting_state(
-            win=win, outlet=outlet, event_log=event_log,
-            label_stim=label, fix_stim=fix,
-            psycho_ver=psycho_ver, subject_id=subject_id,
-            eeg_fs=eeg_fs, emg_fs=emg_fs,
-            eyes_open_sound=eyes_open_sound,
-            do_open=cfg["rest_open"], open_sec=cfg["rest_open_sec"],
-            do_closed=cfg["rest_closed"], closed_sec=cfg["rest_closed_sec"]
-        )
 
     # Run blocks
     for bi, (arm, mkey) in enumerate(blocks):
@@ -787,10 +664,10 @@ def main():
             "Units": "s"
         },
         "trial_type": {
-            "Description": "Phase type (rest_open, rest_closed, cue, prep, move, return)."
+            "Description": "Phase type (cue, prep, move, return)."
         },
         "arm": {
-            "Description": "Which arm was used (Left, Right, or None)."
+            "Description": "Which arm was used (Left or Right)."
         },
         "base_code": {
             "Description": "Baseline position 1-6. orientation = ((code-1) % 3) + 1 (1: up, 2: side, 3: down); hand state = open if code <= 3, closed if code >= 4."
@@ -811,7 +688,7 @@ def main():
             "Description": "Integer marker sent over LSL: phase*10000 + arm*1000 + base*100 + move. Same encoding as the EEG/EMG protocol (v3)."
         },
         "arduino_trigger": {
-            "Description": "Legacy column; always empty in this EMG-only (Kraken) setup."
+            "Description": "Legacy column; always empty in this EMG-only setup."
         }
     }
     with open(events_json_path, "w", encoding="utf-8") as f_ej:
@@ -820,7 +697,7 @@ def main():
     # Minimal sidecar JSON for the EMG recording
     emg_meta = {
         "TaskName": "movement",
-        "Device": "Kraken EMG bracelet",
+        "Device": "NPulse EMG bracelet",
         "SamplingFrequency": emg_fs,
         "RecordingType": "continuous",
         "RecordingDuration": float(event_log[-1]["lsl_t_end"] - event_log[0]["lsl_t_start"]) if event_log else None,

@@ -1,0 +1,103 @@
+{
+    "SessionSeed": 35486914,
+    "SeedGenerator": "secrets.randbits(32) or user-provided",
+    "ShuffleMethod": "random.Random(seed).shuffle(blocks), blocks = [(arm, movement_key) for arm in arms for movement_key in movements]",
+    "Order": "Random",
+    "Arms": [
+        "Left"
+    ],
+    "MovementsSelected": [
+        "3_down_close_fourfingers_together_3sec",
+        "3_down_close_index_3sec",
+        "3_down_close_middle_3sec",
+        "3_down_close_onlythumb_3sec",
+        "3_down_close_onlythumb_palm_3sec",
+        "3_down_close_pinky_3sec",
+        "3_down_close_ring_3sec",
+        "3_down_closetofist_allfingerstogether_normalforce_3sec",
+        "3_down_grasping_pinching_pen_2fingers_3sec",
+        "3_down_grasping_pinching_pen_3fingers_3sec",
+        "3_down_grasping_pinching_pen_allfingers_3sec",
+        "3_down_wrist_dorsiflexion_normalforce_3sec",
+        "3_down_wrist_palmarflexion_normalforce_3sec",
+        "3_down_rotation_3sec"
+    ],
+    "BaselineCode": 3,
+    "BlockOrder": [
+        {
+            "block": 1,
+            "arm": "Left",
+            "movement_key": "3_down_close_onlythumb_3sec"
+        },
+        {
+            "block": 2,
+            "arm": "Left",
+            "movement_key": "3_down_rotation_3sec"
+        },
+        {
+            "block": 3,
+            "arm": "Left",
+            "movement_key": "3_down_grasping_pinching_pen_allfingers_3sec"
+        },
+        {
+            "block": 4,
+            "arm": "Left",
+            "movement_key": "3_down_close_onlythumb_palm_3sec"
+        },
+        {
+            "block": 5,
+            "arm": "Left",
+            "movement_key": "3_down_wrist_palmarflexion_normalforce_3sec"
+        },
+        {
+            "block": 6,
+            "arm": "Left",
+            "movement_key": "3_down_close_fourfingers_together_3sec"
+        },
+        {
+            "block": 7,
+            "arm": "Left",
+            "movement_key": "3_down_grasping_pinching_pen_2fingers_3sec"
+        },
+        {
+            "block": 8,
+            "arm": "Left",
+            "movement_key": "3_down_close_index_3sec"
+        },
+        {
+            "block": 9,
+            "arm": "Left",
+            "movement_key": "3_down_close_ring_3sec"
+        },
+        {
+            "block": 10,
+            "arm": "Left",
+            "movement_key": "3_down_grasping_pinching_pen_3fingers_3sec"
+        },
+        {
+            "block": 11,
+            "arm": "Left",
+            "movement_key": "3_down_closetofist_allfingerstogether_normalforce_3sec"
+        },
+        {
+            "block": 12,
+            "arm": "Left",
+            "movement_key": "3_down_close_middle_3sec"
+        },
+        {
+            "block": 13,
+            "arm": "Left",
+            "movement_key": "3_down_wrist_dorsiflexion_normalforce_3sec"
+        },
+        {
+            "block": 14,
+            "arm": "Left",
+            "movement_key": "3_down_close_pinky_3sec"
+        }
+    ],
+    "RepsPerMovement": 3,
+    "MovementsVersion": "fall2026",
+    "PsychopyVersion": "2026.2.5",
+    "PythonVersion": "3.12.16 | packaged by Anaconda, Inc. | (main, Oct 26 2026, 20:15:26) [Clang 20.1.8 ]",
+    "StartTime": "2026-11-30T11:33:56"
+}

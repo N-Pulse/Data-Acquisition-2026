@@ -1,0 +1,176 @@
+name	type	units	sampling_frequency	status	status_description
+EEG001	EEG	uV	1024.0	good	n/a
+EEG002	EEG	uV	1024.0	good	n/a
+EEG003	EEG	uV	1024.0	good	n/a
+EEG004	EEG	uV	1024.0	good	n/a
+EEG005	EEG	uV	1024.0	good	n/a
+EEG006	EEG	uV	1024.0	good	n/a
+EEG007	EEG	uV	1024.0	good	n/a
+EEG008	EEG	uV	1024.0	good	n/a
+EEG009	EEG	uV	1024.0	good	n/a
+EEG010	EEG	uV	1024.0	good	n/a
+EEG011	EEG	uV	1024.0	good	n/a
+EEG012	EEG	uV	1024.0	good	n/a
+EEG013	EEG	uV	1024.0	good	n/a
+EEG014	EEG	uV	1024.0	good	n/a
+EEG015	EEG	uV	1024.0	good	n/a
+EEG016	EEG	uV	1024.0	good	n/a
+EEG017	EEG	uV	1024.0	good	n/a
+EEG018	EEG	uV	1024.0	good	n/a
+EEG019	EEG	uV	1024.0	good	n/a
+EEG020	EEG	uV	1024.0	good	n/a
+EEG021	EEG	uV	1024.0	good	n/a
+EEG022	EEG	uV	1024.0	good	n/a
+EEG023	EEG	uV	1024.0	good	n/a
+EEG024	EEG	uV	1024.0	good	n/a
+EEG025	EEG	uV	1024.0	good	n/a
+EEG026	EEG	uV	1024.0	good	n/a
+EEG027	EEG	uV	1024.0	good	n/a
+EEG028	EEG	uV	1024.0	good	n/a
+EEG029	EEG	uV	1024.0	good	n/a
+EEG030	EEG	uV	1024.0	good	n/a
+EEG031	EEG	uV	1024.0	good	n/a
+EEG032	EEG	uV	1024.0	good	n/a
+EEG033	EEG	uV	1024.0	good	n/a
+EEG034	EEG	uV	1024.0	good	n/a
+EEG035	EEG	uV	1024.0	good	n/a
+EEG036	EEG	uV	1024.0	good	n/a
+EEG037	EEG	uV	1024.0	good	n/a
+EEG038	EEG	uV	1024.0	good	n/a
+EEG039	EEG	uV	1024.0	good	n/a
+EEG040	EEG	uV	1024.0	good	n/a
+EEG041	EEG	uV	1024.0	good	n/a
+EEG042	EEG	uV	1024.0	good	n/a
+EEG043	EEG	uV	1024.0	good	n/a
+EEG044	EEG	uV	1024.0	good	n/a
+EEG045	EEG	uV	1024.0	good	n/a
+EEG046	EEG	uV	1024.0	good	n/a
+EEG047	EEG	uV	1024.0	good	n/a
+EEG048	EEG	uV	1024.0	good	n/a
+EEG049	EEG	uV	1024.0	good	n/a
+EEG050	EEG	uV	1024.0	good	n/a
+EEG051	EEG	uV	1024.0	good	n/a
+EEG052	EEG	uV	1024.0	good	n/a
+EEG053	EEG	uV	1024.0	good	n/a
+EEG054	EEG	uV	1024.0	good	n/a
+EEG055	EEG	uV	1024.0	good	n/a
+EEG056	EEG	uV	1024.0	good	n/a
+EEG057	EEG	uV	1024.0	good	n/a
+EEG058	EEG	uV	1024.0	good	n/a
+EEG059	EEG	uV	1024.0	good	n/a
+EEG060	EEG	uV	1024.0	good	n/a
+EEG061	EEG	uV	1024.0	good	n/a
+EEG062	EEG	uV	1024.0	good	n/a
+EEG063	EEG	uV	1024.0	good	n/a
+EEG064	EEG	uV	1024.0	good	n/a
+EEG065	EEG	uV	1024.0	good	n/a
+EEG066	EEG	uV	1024.0	good	n/a
+EEG067	EEG	uV	1024.0	good	n/a
+EEG068	EEG	uV	1024.0	good	n/a
+EEG069	EEG	uV	1024.0	good	n/a
+EEG070	EEG	uV	1024.0	good	n/a
+EEG071	EEG	uV	1024.0	good	n/a
+EEG072	EEG	uV	1024.0	good	n/a
+EEG073	EEG	uV	1024.0	good	n/a
+EEG074	EEG	uV	1024.0	good	n/a
+EEG075	EEG	uV	1024.0	good	n/a
+EEG076	EEG	uV	1024.0	good	n/a
+EEG077	EEG	uV	1024.0	good	n/a
+EEG078	EEG	uV	1024.0	good	n/a
+EEG079	EEG	uV	1024.0	good	n/a
+EEG080	EEG	uV	1024.0	good	n/a
+EEG081	EEG	uV	1024.0	good	n/a
+EEG082	EEG	uV	1024.0	good	n/a
+EEG083	EEG	uV	1024.0	good	n/a
+EEG084	EEG	uV	1024.0	good	n/a
+EEG085	EEG	uV	1024.0	good	n/a
+EEG086	EEG	uV	1024.0	good	n/a
+EEG087	EEG	uV	1024.0	good	n/a
+EEG088	EEG	uV	1024.0	good	n/a
+EEG089	EEG	uV	1024.0	good	n/a
+EEG090	EEG	uV	1024.0	good	n/a
+EEG091	EEG	uV	1024.0	good	n/a
+EEG092	EEG	uV	1024.0	good	n/a
+EEG093	EEG	uV	1024.0	good	n/a
+EEG094	EEG	uV	1024.0	good	n/a
+EEG095	EEG	uV	1024.0	good	n/a
+EEG096	EEG	uV	1024.0	good	n/a
+EEG097	EEG	uV	1024.0	good	n/a
+EEG098	EEG	uV	1024.0	good	n/a
+EEG099	EEG	uV	1024.0	good	n/a
+EEG100	EEG	uV	1024.0	good	n/a
+EEG101	EEG	uV	1024.0	good	n/a
+EEG102	EEG	uV	1024.0	good	n/a
+EEG103	EEG	uV	1024.0	good	n/a
+EEG104	EEG	uV	1024.0	good	n/a
+EEG105	EEG	uV	1024.0	good	n/a
+EEG106	EEG	uV	1024.0	good	n/a
+EEG107	EEG	uV	1024.0	good	n/a
+EEG108	EEG	uV	1024.0	good	n/a
+EEG109	EEG	uV	1024.0	good	n/a
+EEG110	EEG	uV	1024.0	good	n/a
+EEG111	EEG	uV	1024.0	good	n/a
+EEG112	EEG	uV	1024.0	good	n/a
+EEG113	EEG	uV	1024.0	good	n/a
+EEG114	EEG	uV	1024.0	good	n/a
+EEG115	EEG	uV	1024.0	good	n/a
+EEG116	EEG	uV	1024.0	good	n/a
+EEG117	EEG	uV	1024.0	good	n/a
+EEG118	EEG	uV	1024.0	good	n/a
+EEG119	EEG	uV	1024.0	good	n/a
+EEG120	EEG	uV	1024.0	good	n/a
+EEG121	EEG	uV	1024.0	good	n/a
+EEG122	EEG	uV	1024.0	good	n/a
+EEG123	EEG	uV	1024.0	good	n/a
+EEG124	EEG	uV	1024.0	good	n/a
+EEG125	EEG	uV	1024.0	good	n/a
+EEG126	EEG	uV	1024.0	good	n/a
+EEG127	EEG	uV	1024.0	good	n/a
+EEG128	EEG	uV	1024.0	good	n/a
+UNUSED129	MISC	n/a	1024.0	n/a	not recorded / unplugged
+UNUSED130	MISC	n/a	1024.0	n/a	not recorded / unplugged
+UNUSED131	MISC	n/a	1024.0	n/a	not recorded / unplugged
+UNUSED132	MISC	n/a	1024.0	n/a	not recorded / unplugged
+UNUSED133	MISC	n/a	1024.0	n/a	not recorded / unplugged
+EMG01	EMG	uV	1024.0	good	n/a
+EMG02	EMG	uV	1024.0	good	n/a
+EMG03	EMG	uV	1024.0	good	n/a
+EMG04	EMG	uV	1024.0	good	n/a
+EMG05	EMG	uV	1024.0	good	n/a
+EMG06	EMG	uV	1024.0	good	n/a
+EMG07	EMG	uV	1024.0	good	n/a
+EMG08	EMG	uV	1024.0	good	n/a
+UNUSED142	MISC	n/a	1024.0	n/a	not recorded / unplugged
+UNUSED143	MISC	n/a	1024.0	n/a	not recorded / unplugged
+UNUSED144	MISC	n/a	1024.0	n/a	not recorded / unplugged
+UNUSED145	MISC	n/a	1024.0	n/a	not recorded / unplugged
+UNUSED146	MISC	n/a	1024.0	n/a	not recorded / unplugged
+UNUSED147	MISC	n/a	1024.0	n/a	not recorded / unplugged
+UNUSED148	MISC	n/a	1024.0	n/a	not recorded / unplugged
+UNUSED149	MISC	n/a	1024.0	n/a	not recorded / unplugged
+UNUSED150	MISC	n/a	1024.0	n/a	not recorded / unplugged
+UNUSED151	MISC	n/a	1024.0	n/a	not recorded / unplugged
+UNUSED152	MISC	n/a	1024.0	n/a	not recorded / unplugged
+UNUSED153	MISC	n/a	1024.0	n/a	not recorded / unplugged
+UNUSED154	MISC	n/a	1024.0	n/a	not recorded / unplugged
+UNUSED155	MISC	n/a	1024.0	n/a	not recorded / unplugged
+UNUSED156	MISC	n/a	1024.0	n/a	not recorded / unplugged
+UNUSED157	MISC	n/a	1024.0	n/a	not recorded / unplugged
+UNUSED158	MISC	n/a	1024.0	n/a	not recorded / unplugged
+UNUSED159	MISC	n/a	1024.0	n/a	not recorded / unplugged
+UNUSED160	MISC	n/a	1024.0	n/a	not recorded / unplugged
+UNUSED161	MISC	n/a	1024.0	n/a	not recorded / unplugged
+UNUSED162	MISC	n/a	1024.0	n/a	not recorded / unplugged
+UNUSED163	MISC	n/a	1024.0	n/a	not recorded / unplugged
+UNUSED164	MISC	n/a	1024.0	n/a	not recorded / unplugged
+UNUSED165	MISC	n/a	1024.0	n/a	not recorded / unplugged
+UNUSED166	MISC	n/a	1024.0	n/a	not recorded / unplugged
+UNUSED167	MISC	n/a	1024.0	n/a	not recorded / unplugged
+UNUSED168	MISC	n/a	1024.0	n/a	not recorded / unplugged
+UNUSED169	MISC	n/a	1024.0	n/a	not recorded / unplugged
+UNUSED170	MISC	n/a	1024.0	n/a	not recorded / unplugged
+UNUSED171	MISC	n/a	1024.0	n/a	not recorded / unplugged
+UNUSED172	MISC	n/a	1024.0	n/a	not recorded / unplugged
+UNUSED173	MISC	n/a	1024.0	n/a	not recorded / unplugged
+UNUSED174	MISC	n/a	1024.0	n/a	not recorded / unplugged
+TRIG	TRIG	n/a	1024.0	good	n/a
