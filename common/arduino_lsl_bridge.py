@@ -15,7 +15,7 @@ from pylsl import StreamInfo, StreamOutlet
 # ---------- CONFIGURE THIS ----------
 PORT = "COM12"           # <-- COM port of the Arduino on COMPUTER B
 BAUD = 230400            # must match your Arduino sketch
-NUM_CHANNELS = 6
+NUM_CHANNELS = 8
 SAMPLE_RATE = 500.0      # Hz, from SAMP_RATE in Arduino code
 
 SYNC_BYTE_1 = 0xC7
