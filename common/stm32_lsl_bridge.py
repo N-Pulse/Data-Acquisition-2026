@@ -104,6 +104,12 @@ def main():
                 buf.extend(data)
                 for packet in extract_packets(buf):
                     counter, values, errors = decode(packet)
+                    if last_counter is not None:
+                      missed = (counter - last_counter - 1) & 0xFF
+                      for _ in range(missed):
+                          outlet.push_sample([float("nan")] * NUM_CHANNELS)
+                      frame_gaps += missed
+                    last_counter = counter
                     outlet.push_sample(values)
                     total += 1
                     last_packet_time = now
