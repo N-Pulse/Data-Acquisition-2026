@@ -82,7 +82,7 @@ def main():
         'uno-r4-udl'       # source id
     )
     outlet = StreamOutlet(info)
-    print("✅ LSL stream 'EMG_Stream' (6 ch, 500 Hz) created.")
+    print(f"✅ LSL stream 'EMG_Stream' ({NUM_CHANNELS} ch, 500 Hz) created.")
 
     # ---- Align to first packet ----
     packet = find_sync(ser)
