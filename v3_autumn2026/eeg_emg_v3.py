@@ -16,7 +16,7 @@ session_label = "ses-001"
 
 # Arduino trigger device
 trigger = None
-trigger = Trigger(source="arduino", port="/dev/cu.usbmodem1401")
+#trigger = Trigger(source="arduino", port="/dev/cu.usbmodem1401")
 
 # Prefer stable movie backends (harmless if missing)
 prefs.general['moviesLib'] = ['ffpyplayer', 'moviepy', 'avbin']

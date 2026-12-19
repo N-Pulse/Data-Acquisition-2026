@@ -1,7 +1,7 @@
 onset	duration	trial_type	arm	base_code	move_code	movement_key	block	rep	lsl_marker	arduino_trigger
-0.0	1.0083763748407364	rest_open					0	1	9701	
-1.0136308334767818	1.0117486659437418	rest_closed					0	1	9702	
-9.09118095971644	3.2743650395423174	cue	Left	2	4	2_side_close_onlythumb_3sec	1	0	11204	
-13.874791542068124	3.0498099587857723	prep	Left	2	4	2_side_close_onlythumb_3sec	1	1	31204	
-16.957652375102043	4.6039379592984915	move	Left	2	4	2_side_close_onlythumb_3sec	1	1	51204	
-21.561893291771412	2.012087082490325	return	Left	2	4	2_side_close_onlythumb_3sec	1	1	71204	
+0.0	1.0079776670318097	rest_open					0	1	9701	
+1.0120122500229627	1.0128347501158714	rest_closed					0	1	9702	
+15.25833012512885	3.2666837498545647	cue	Left	2	36	2_side_close_onlythumb_palm_3sec	1	0	11236	
+20.04152425006032	3.0503469579853117	prep	Left	2	36	2_side_close_onlythumb_palm_3sec	1	1	31236	
+23.108258499996737	6.669998625060543	move	Left	2	36	2_side_close_onlythumb_palm_3sec	1	1	51236	
+29.778341667028144	2.0133876660838723	return	Left	2	36	2_side_close_onlythumb_palm_3sec	1	1	71236	

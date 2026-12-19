@@ -170,7 +170,7 @@ def setup_gui():
     d2.addField("Countdown before first cue", 0)
 
     d2.addText("Design")
-    d2.addField("# reps per movement", 6)
+    d2.addField("# reps per movement", 3)
     d2.addField("Order", choices=["Random", "Ordered"], initial="Random")
     d2.addField("Inter-block fix", 5.0)
     d2.addField("Test LSL pings?", choices=["Yes", "No"], initial="Yes")
@@ -506,7 +506,7 @@ def main():
         new_block_instruction = visual.TextStim(win, text=f"New movement block : \n {block_name}", color="white", height=0.05)
         new_block_instruction.draw()
         win.flip()
-        core.wait(4.0)
+        core.wait(2.0)
 
         # CUE INSTRUCTION
         instruction_prep.draw()
